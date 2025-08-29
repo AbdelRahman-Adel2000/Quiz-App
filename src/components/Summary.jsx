@@ -15,10 +15,38 @@ export default function Summary({ userAnswer, onRestart }) {
   );
   const wrongPercentage = 100 - skippedPercentage - correctPercentage;
 
+  const score = (correctCount / userAnswer.length) * 100;
+
+  let message = "";
+  let color = "";
+
+  if (score >= 80) {
+    message = "🎉 Excellent! You're a React pro!";
+    color = "#06592a";
+  } else if (score >= 60) {
+    message = "👏 Good job! Solid knowledge.";
+    color = "#a58d2b";
+  } else {
+    message = "💡 Keep learning — you'll get there!";
+    color = "#86103f";
+  }
+
   return (
     <div id="summary">
       <img src={quizCompletedImg} alt="Trophy Icon" />
       <h2>Quiz Completed!</h2>
+      <p
+        style={{
+          fontSize: "1.5rem",
+          margin: "1rem 0",
+          fontWeight: "bold",
+          color: color,
+          textAlign: "center",
+        }}
+      >
+        {message}
+      </p>
+
       <div id="summary-stats">
         <p>
           <span className="number">{skippedPercentage}%</span>
